@@ -6,11 +6,12 @@ namespace DrawingRemake
     public class Menu
     {
         private string MenuState = "Closed";
-        public string[] Options;
+
         public int currentSelected = 0;
 
-        public void Open()
+        public void Open(string[] Options)
         {
+            Console.Clear();
             int WidestString = 0;
             int[] StartCorner = [0, 0];
             int Offset = 1;
@@ -28,6 +29,10 @@ namespace DrawingRemake
                 int space = (WidestString + 2 - Options[i].Length) / 2 ;
                 int space1 = space ;
                 int space2 = space ;
+                if (WidestString % 2 == 0 && Options[i].Length % 2 == 0)
+                {
+                    space2++;
+                }
                 Console.SetCursorPosition(StartCorner[0], StartCorner[1] + (i * 4));
 
                 Console.Write('┌');
@@ -36,6 +41,7 @@ namespace DrawingRemake
                     Console.Write("─");
                 }
                 Console.Write('┐');
+                
 
                 Console.SetCursorPosition(StartCorner[0], StartCorner[1] + 1 + (i * 4));
 
@@ -86,8 +92,7 @@ namespace DrawingRemake
 
             Menu MainMenu = new Menu();
 
-            MainMenu.Options = ["acas", "asasasasasa", "aebs", "awzrcs"];
-            
+            string[] MainMenuOptions = ["acas", "asasasasas", "aebs", "awzrcsp"];
 
             while (true)
             {
@@ -98,7 +103,7 @@ namespace DrawingRemake
                         MainMenu.Close();
                         break;
                     case "open":
-                        MainMenu.Open();
+                        MainMenu.Open(MainMenuOptions);
                         break;
                     case "status":
                         Console.WriteLine(MainMenu.GetStatus());
