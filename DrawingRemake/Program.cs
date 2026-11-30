@@ -1,7 +1,4 @@
-﻿using System.Diagnostics;
-using System.Runtime.CompilerServices;
-
-namespace DrawingRemake
+﻿namespace DrawingRemake
 {
     public class Menu
     {
@@ -12,26 +9,40 @@ namespace DrawingRemake
         public void Open(string[] Options)
         {
             Console.Clear();
-            int WidestString = 0;
-            int[] StartCorner = [0, 0];
-            int Offset = 1;
-            bool ScrollHints = false;
 
+            bool ScrollHints = Options.Length > 5 ? true : false;
+            int CurrentSelectedIndex = 0;
+
+            int ButtonsOnScreen = Options.Length > 5 ? 5 : Options.Length;
+            int Offset = Options.Length > 5 ? 9 : (Options.Length * 2) - 1;
+
+            int WidestString = 0;
             for (int i = 0; i < Options.Length; i++)
             {
                 WidestString = WidestString < Options[i].Length ? Options[i].Length : WidestString;
             }
-            Offset = Options.Length > 5 ? 9 : (Options.Length * 2) - 1;
-            StartCorner = [(Console.WindowWidth / 2) - ((WidestString + 4) / 2), (Console.WindowHeight / 2) - Offset];
             
-            for (int i = 0; i < Options.Length; i++)
+            int[] StartCorner = [0, 0];
+            StartCorner = [(Console.WindowWidth / 2) - ((WidestString + 4) / 2) + 1, (Console.WindowHeight / 2) - Offset];
+
+            int space1;
+            int space2;
+            if (ScrollHints)
             {
-                int space = (WidestString + 2 - Options[i].Length) / 2 ;
-                int space1 = space ;
-                int space2 = space ;
+                Console.SetCursorPosition(Console.WindowWidth / 2, StartCorner[1] - 2);
+                Console.Write('▲');
+            }
+            for (int i = 0; i < ButtonsOnScreen; i++)
+            {
                 if (WidestString % 2 == 0 && Options[i].Length % 2 == 0)
                 {
-                    space2++;
+                    space1 = (WidestString + 2 - Options[i].Length) / 2;
+                    space2 = (WidestString + 2 - Options[i].Length) / 2;
+                } 
+                else
+                {
+                    space1 = (WidestString + 2 - Options[i].Length) / 2;
+                    space2 = (WidestString + 3 - Options[i].Length) / 2;
                 }
                 Console.SetCursorPosition(StartCorner[0], StartCorner[1] + (i * 4));
 
@@ -41,7 +52,7 @@ namespace DrawingRemake
                     Console.Write("─");
                 }
                 Console.Write('┐');
-                
+
 
                 Console.SetCursorPosition(StartCorner[0], StartCorner[1] + 1 + (i * 4));
 
@@ -63,11 +74,18 @@ namespace DrawingRemake
                 for (int i2 = 0; i2 < WidestString + 2; i2++)
                 {
                     Console.Write("─");
-                }
+                } 
                 Console.Write('┘');
-           }
-
+            }
+            if (ScrollHints)
+            {
+                Console.SetCursorPosition(Console.WindowWidth / 2, Console.CursorTop + 2);
+                Console.Write('▼');
+            }
             MenuState = "Open";
+            
+
+            
         }
         public void Close()
         {
@@ -86,17 +104,17 @@ namespace DrawingRemake
             Console.Title = "Drawing";
             Console.WindowHeight = Console.LargestWindowHeight / 2;
             Console.WindowWidth = Console.LargestWindowWidth / 2;
-            Console.SetBufferSize(Console.WindowWidth,Console.WindowHeight);
+            Console.SetBufferSize(Console.WindowWidth, Console.WindowHeight);
 
             // Window Settings END
 
             Menu MainMenu = new Menu();
 
-            string[] MainMenuOptions = ["acas", "asasasasas", "aebs", "awzrcsp"];
+            string[] MainMenuOptions = ["adavadv","hie","yo wsp","another one!","last one?","oh nmo", "ihjsmialt"];
 
             while (true)
             {
-                string input =  Console.ReadLine();
+                string input = Console.ReadLine();
                 switch (input)
                 {
                     case "close":
@@ -110,7 +128,7 @@ namespace DrawingRemake
                         break;
                 }
             }
-            
+
         }
     }
 }
