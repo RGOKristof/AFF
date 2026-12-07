@@ -20,7 +20,10 @@ namespace DrawingRemake
             int space2 = 1;
 
             bool ScrollHints = Options.Length > 5 ? true : false;
-            int ButtonsOnScreen = Options.Length > 5 ? 5 : Options.Length;
+            int NumberOfButtonsOnScreen = Options.Length > 5 ? 5 : Options.Length;
+            List<string> ButtonsOnScreen = new List<string>();
+            int ButtonHelpOffset = 0;
+            
 
             for (int i = 0; i < Options.Length; i++)
             {
@@ -30,22 +33,34 @@ namespace DrawingRemake
 
             while (true)
             {
+                ButtonsOnScreen = [];
+                for (int i = 0; i < NumberOfButtonsOnScreen; i++)
+                {
+                    if (i + ButtonHelpOffset < Options.Length)
+                    {
+                        ButtonsOnScreen.Add(Options[i + ButtonHelpOffset]);
+                    }
+                    else
+                    {
+                        ButtonsOnScreen.Add(Options[Options.Length - (i + ButtonHelpOffset)]);
+                    }
+                }
                 if (ScrollHints)
                 {
                     Console.SetCursorPosition(Console.WindowWidth / 2, StartCorner[1] - 2);
                     Console.Write('▲');
                 }
-                for (int i = 0; i < ButtonsOnScreen; i++)
+                for (int i = 0; i < ButtonsOnScreen.Count; i++)
                 {
-                    if (WidestString % 2 == 0 && Options[i].Length % 2 == 0)
+                    if (WidestString % 2 == 0 &&  ButtonsOnScreen[i].Length % 2 == 0)
                     {
-                        space1 = (WidestString + 2 - Options[i].Length) / 2;
-                        space2 = (WidestString + 2 - Options[i].Length) / 2;
+                        space1 = (WidestString + 2 - ButtonsOnScreen[i].Length) / 2;
+                        space2 = (WidestString + 2 - ButtonsOnScreen[i].Length) / 2;
                     }
                     else
                     {
-                        space1 = (WidestString + 2 - Options[i].Length) / 2;
-                        space2 = (WidestString + 3 - Options[i].Length) / 2;
+                        space1 = (WidestString + 2 - ButtonsOnScreen[i].Length) / 2;
+                        space2 = (WidestString + 3 - ButtonsOnScreen[i].Length) / 2;
                     }
                     Console.SetCursorPosition(StartCorner[0], StartCorner[1] + (i * 4));
 
@@ -69,7 +84,7 @@ namespace DrawingRemake
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
                     }
-                    Console.Write(Options[i]);
+                    Console.Write(ButtonsOnScreen[i]);
                     Console.BackgroundColor = ConsoleColor.Black;
                     Console.ForegroundColor = ConsoleColor.White;
                     for (int i2 = 0; i2 < space2; i2++)
@@ -98,15 +113,26 @@ namespace DrawingRemake
                     case ConsoleKey.DownArrow:
                         if (CurrentSelectedIndex == Options.Length)
                         {
+                            ButtonHelpOffset = 0;
                             CurrentSelectedIndex = 0;
-                        } else CurrentSelectedIndex++;
+                        }
+                        else
+                        {
+                            CurrentSelectedIndex++;
+                            ButtonHelpOffset++;
+                        }
                         break;
                     case ConsoleKey.UpArrow:
                         if (CurrentSelectedIndex == 0)
                         {
+                            ButtonHelpOffset = Options.Length;
                             CurrentSelectedIndex = Options.Length;
                         }
-                        else CurrentSelectedIndex--;
+                        else
+                        {
+                            CurrentSelectedIndex--;
+                            ButtonHelpOffset--;
+                        }
                         break;
                     case ConsoleKey.Enter:
                         return Options[CurrentSelectedIndex];
@@ -127,7 +153,7 @@ namespace DrawingRemake
 
             Menu MainMenu = new Menu();
 
-            string[] MainMenuOptions = ["adavadv","hie","yo wsp","another one!", "last one?", "oh nmo", "ihjsmialt"];
+            string[] MainMenuOptions = ["egy","ketto","harom","negy", "ot", "hat", "het"];
 
             while (true)
             {
